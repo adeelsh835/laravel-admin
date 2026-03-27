@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController; 
 use App\Http\Controllers\VendorController;
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -40,3 +41,14 @@ route::get('edit-vendor/{edit_id}',[VendorController::class,'edit'])->name('vend
 route::post('store-vendor',[VendorController::class,'store'])->name('vendorStore');
 route::post('update-vendor/{update_id}',[VendorController::class,'update'])->name('vendorUpdate');
 route::get('delete-vendor/{delete_id}',[VendorController::class,'destroy'])->name('vendorDelete');
+
+
+//image upload
+use App\Http\Controllers\BrandController;
+
+// Route::resource('brands', BrandController::class);
+route::get('uploads',function ()
+{
+    return view('brands.index');
+});
+route::post('upload',[BrandController::class,'upload']);

@@ -9,7 +9,7 @@
                   </div>
                   <!--end::Header-->
                   <!--begin::Form-->
-                  <form action="{{route('vendorStore')}}" method="post" class="needs-validation" novalidate>
+                  <form action="{{route('vendorStore')}}" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
                     <!--begin::Body-->
                     @csrf
                     <div class="card-body">
@@ -45,7 +45,7 @@
                         <div class="col-md-6">
                           <label for="validationCustom03" class="form-label">Logo</label>
                         
-                          <input type="email" class="form-control" name="logo" required />
+                          <input type="file" class="form-control" name="logo" required />
                           <div class="invalid-feedback">Please provide a valid city.</div>
                         </div>
                         <!--end::Col-->

@@ -18,32 +18,71 @@ class VendorController extends Controller
         return view('Vendors.create');
       }
 
-      public function store(Request $request)
-      {
-             $validate = Validator::make($request->all(),[
-                'name'=>'required',
-                'slug'=>'required',
-                'description'=>'required',
-                'logo'=>'required',
-                'status'=>'required',
-             ]); 
+      // public function store(Request $request)
+      // {
+      //        $validate = Validator::make($request->all(),[
+      //           'name'=>'required',
+      //           'slug'=>'required',
+      //           'description'=>'required',
+      //           // 'logo'=>'required',
+      //           'status'=>'required',
+      //        ]); 
 
-             if($validate->fails())
-                {
-                    return back()->withErrors($validate)->withInput();
-                }
- 
+      //        if($validate->fails())
+      //           {
+      //               return back()->withErrors($validate)->withInput();
+      //           }
+    
+      //       $path = $request->file('logo')->store('image','public');
+      //       $pathArray = explode('/',$path);
+      //       $imgPath = $pathArray[1];
+            
         
-            Vendor::create([
-                 'name'=>$request->name,
-           'slug'=>$request->slug,
-           "description"=>$request->description,
-           'logo'=>$request->logo,
-           'status'=>$request->status,
-            ]);
+      //       Vendor::create([
+      //       'name'=>$request->name,
+      //      'slug'=>$request->slug,
+      //      "description"=>$request->description,
+      //      'logo'=>$request->logo=$imgPath->save(),
+      //      'status'=>$request->status,
+      //       ]);
 
-            return redirect()->route('vendorIndex');
-      }
+      //       return redirect()->route('vendorIndex');
+      // }
+
+      public function store(Request $request)
+{
+    $validate = Validator::make($request->all(),[
+        'name'=>'required',
+        'slug'=>'required',
+        'description'=>'required',
+        'logo'=>'required|image|mimes:jpg,png,jpeg|max:2048',
+        'status'=>'required',
+    ]); 
+
+    if($validate->fails())
+    {
+        return back()->withErrors($validate)->withInput();
+    }
+
+    // Store image
+    $imgPath = null;
+
+    if($request->hasFile('logo')) {
+        $path = $request->file('logo')->store('/image','public');
+        $imgPath = $path; // store full path
+        
+    }
+
+    Vendor::create([
+        'name' => $request->name,
+        'slug' => $request->slug,
+        'description' => $request->description,
+        'logo' => $imgPath, // 
+        'status' => $request->status,
+    ]);
+
+    return redirect()->route('vendorIndex');
+}
   
        
       public function edit($edit_id)
